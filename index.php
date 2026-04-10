@@ -1,30 +1,9 @@
 <?php
-$contactos = [
-  [
-    'name' => 'John Doe',
-    'phone' => '652 26 26 26',
-  ],
-  [
-    'name' => 'Jane Smith',
-    'phone' => '652 26 26 27',
-  ],
-  [
-    'name' => 'Alice Johnson',
-    'phone' => '652 26 26 28',
-  ],
-  [
-    'name' => 'John Doe',
-    'phone' => '652 26 26 26',
-  ],
-  [
-    'name' => 'Jane Smith',
-    'phone' => '652 26 26 27',
-  ],
-  [
-    'name' => 'Alice Johnson',
-    'phone' => '652 26 26 28',
-  ],
-];
+session_start(); // Necesario para acceder a $_SESSION
+$contactos = []; // la primera vez no existe $_SESSION['contactos'], por lo que la inicializacoms como un array vacío
+if (isset($_SESSION["contactos"])) {
+    $contactos = $_SESSION["contactos"];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -45,7 +24,7 @@ $contactos = [
 <body class="d-flex flex-column min-vh-100">
   <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
     <div class="container-fluid">
-      <a class="navbar-brand d-flex align-items-center gap-2 me-sm-4 ms-sm-4" href="index.html">
+      <a class="navbar-brand d-flex align-items-center gap-2 me-sm-4 ms-sm-4" href="index.php">
         <img src="static/img/logo.png" alt="logo">ContactsApp</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,10 +34,10 @@ $contactos = [
         <div class="w-sm-25">
           <ul class="navbar-nav d-flex w-100 gap-4 px-sm-2">
             <li class="nav-item w-100">
-              <a class="w-100 btn btn-outline-warning" href="index.html">Log Out</a>
+              <a class="w-100 btn btn-outline-warning" href="index.php">Log Out</a>
             </li>
             <li class="nav-item w-100">
-              <a class="w-100 btn btn-outline-success" href="add.html">Add Contact</a>
+              <a class="w-100 btn btn-outline-success" href="add.php">Add Contact</a>
             </li>
           </ul>
         </div>
@@ -75,7 +54,7 @@ $contactos = [
           <div class="card text-center border border-black">
             <img src="static/img/default.profile-image.png" class="card-img-top" alt="...">
             <div class="card-body">
-              <h5 class="card-title"><?php print($contacto['name']); ?></h5>
+              <h5 class="card-title"><?= $contacto['name'] ?></h5>
               <p class="card-text"><?= $contacto['phone'] ?></p>
               <div class="d-flex justify-content-between gap-3">
                 <a href="#" class="btn btn-outline-primary w-100">Edit</a>

@@ -1,9 +1,10 @@
 <?php
-if( $_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POST['phone'])) {
-  $name = $_POST['name'];
-  $phone = $_POST['phone'];
-  $_SESSION['contactos'][] = ['name' => $name, 'phone' => $phone]; //poner [] para que añada un nuevo contacto al array, si no se sobreescribe la variable
-  header('Location: index.php');
+session_start(); // Necesario para acceder a $_SESSION
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POST['phone'])) {
+    $name = $_POST['name'];
+    $phone = $_POST['phone'];
+    $_SESSION['contactos'][] = ['name' => $name, 'phone' => $phone]; //poner [] para que añada un nuevo contacto al array, si no se sobreescribe la variable
+    header('Location: index.php');
 }
 ?>
 <!DOCTYPE html>
@@ -25,7 +26,7 @@ if( $_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POS
 <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
         <div class="container-fluid">
-            <a class="navbar-brand d-flex align-items-center gap-2 me-sm-4 ms-sm-4" href="index.html">
+            <a class="navbar-brand d-flex align-items-center gap-2 me-sm-4 ms-sm-4" href="index.php">
                 <img src="static/img/logo.png" alt="logo">ContactsApp</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
