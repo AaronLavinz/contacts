@@ -1,10 +1,17 @@
 <?php
-session_start(); // Necesario para acceder a $_SESSION
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POST['phone'])) {
     $name = $_POST['name'];
     $phone = $_POST['phone'];
-    $_SESSION['contactos'][] = ['name' => $name, 'phone' => $phone]; //poner [] para que añada un nuevo contacto al array, si no se sobreescribe la variable
+    $index = uniqid(); // Genera un ID único para cada contacto
+    $contactos = [];
+    if (file_exists('contactos.json')) {
+        $contactos = json_decode(file_get_contents('contactos.json'), true); //cargamos los contactos desde el archivo JSON como array asociativo
+    }
+     $contactos[$index] = ['name' => $name, 'phone' => $phone]; // Agrega el nuevo contacto al array de contactos
+    file_put_contents('contactos.json', json_encode($contactos));
+
     header('Location: index.php');
+    exit();
 }
 ?>
 <!DOCTYPE html>
