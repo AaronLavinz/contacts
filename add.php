@@ -5,6 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POS
     $phone = $_POST['phone'];
     $_SESSION['contactos'][] = ['name' => $name, 'phone' => $phone]; //poner [] para que añada un nuevo contacto al array, si no se sobreescribe la variable
     header('Location: index.php');
+    exit(); // Asegura que el script se detenga después de redirigir
 }
 ?>
 <!DOCTYPE html>
