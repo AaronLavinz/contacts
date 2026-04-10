@@ -1,8 +1,10 @@
 <?php
-session_start(); // Necesario para acceder a $_SESSION
-$contactos = []; // la primera vez no existe $_SESSION['contactos'], por lo que la inicializacoms como un array vacío
-if (isset($_SESSION["contactos"])) {
-    $contactos = $_SESSION["contactos"];
+$contactos = []; //por si el archivo no existe
+if (file_exists('contactos.json')) {
+    $contactos = json_decode(file_get_contents('contactos.json'), true); //cargamos los contactos desde el archivo JSON como array asociativo
+    if (!is_array($contactos)) {
+        $contactos = []; // Si el contenido del archivo no es un array válido, lo inicializamos como un array vacío
+    }
 }
 ?>
 <!DOCTYPE html>
