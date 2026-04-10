@@ -42,16 +42,16 @@
             <div class="row justify-content-center align-items-center row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4 ">
                 <!-- formulario -->
                 <div class="col">
-                    <div class="card text-center border border-black">
+                    <div class="card border border-black">
                         <img src="static/img/default.profile-image.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">John Doe</h5>
-                            <p class="card-text">652 26 26 26</p>
-                            <div class="d-flex justify-content-between gap-2">
-                                <a href="#" class="btn btn-outline-primary w-100">Edit</a>
-                                <a href="#" class="btn btn-outline-danger w-100">Delete</a>
+                        <form class="card-body d-flex flex-column gap-3">
+                            <input type="text" class="form-control text-center border border-black bg-dark text-white" name="name" id="name" placeholder="Name">
+                            <input type="tel" class="form-control text-center border border-black bg-dark text-white" name="phone" id="phone" placeholder="Phone">
+                            <div class="d-flex justify-content-between gap-3">
+                                <a href="#" class="btn btn-outline-success w-100">Add</a>
+                                <a href="index.html" class="btn btn-outline-warning w-100">Cancel</a>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
