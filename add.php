@@ -4,7 +4,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POS
     $name = $_POST['name'];
     $phone = $_POST['phone'];
     $_SESSION['contactos'][] = ['name' => $name, 'phone' => $phone]; //poner [] para que añada un nuevo contacto al array, si no se sobreescribe la variable
-    header('Location: index.php');
+    header('Location: homepage.php');
     exit(); // Asegura que el script se detenga después de redirigir
 }
 ?>
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POS
 <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
         <div class="container-fluid">
-            <a class="navbar-brand d-flex align-items-center gap-2 me-sm-4 ms-sm-4" href="index.php">
+            <a class="navbar-brand d-flex align-items-center gap-2 me-sm-4 ms-sm-4" href="homepage.php">
                 <img src="static/img/logo.png" alt="logo">ContactsApp</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POS
                 <div class="w-sm-25">
                     <ul class="navbar-nav d-flex w-100 gap-4 px-sm-2">
                         <li class="nav-item w-100">
-                            <a class="w-100 btn btn-outline-warning" href="index.php">Log Out</a>
+                            <a class="w-100 btn btn-outline-warning" href="homepage.php">Log Out</a>
                         </li>
                         <li class="nav-item w-100">
                             <a class="w-100 btn btn-outline-success" href="add.php">Add Contact</a>
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POS
                             <input type="tel" class="form-control text-center border border-black bg-dark text-white" name="phone" id="phone" placeholder="Phone">
                             <div class="d-flex justify-content-between gap-3">
                                 <button type="submit" class="btn btn-outline-success w-100">Add</button>
-                                <a href="index.php" class="btn btn-outline-warning w-100">Cancel</a>
+                                <a href="homepage.php" class="btn btn-outline-warning w-100">Cancel</a>
                             </div>
                         </form>
                     </div>
