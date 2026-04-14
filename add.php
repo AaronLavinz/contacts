@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="w-sm-25">
                     <ul class="navbar-nav d-flex w-100 gap-4 px-sm-2">
                         <li class="nav-item w-100">
-                            <a class="w-100 btn btn-outline-warning" href="home.php">Log Out</a>
+                            <a class="w-100 btn btn-outline-warning" href="logout.php">Log Out</a>
                         </li>
                         <li class="nav-item w-100">
                             <a class="w-100 btn btn-outline-success" href="add.php">Add Contact</a>
