@@ -2,17 +2,25 @@
 require_once 'Database.php';
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['username']) && !empty($_POST['password'])) {
+$error = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  if (!empty($_POST['username']) && !empty($_POST['password'])) {
+    try {
+      $conn = Database::getInstance()->getConnection();
+      $query = "INSERT INTO usuarios (username, password) VALUES (:username, :password)";
+      $stmt = $conn->prepare($query);
+      $stmt->execute(['username' => trim($_POST['username']), 'password' => password_hash($_POST['password'], PASSWORD_DEFAULT)]);
 
-  $conn = Database::getInstance()->getConnection();
-  $query = "INSERT INTO usuarios (username, password) VALUES (:username, :password)";
-  $stmt = $conn->prepare($query);
-  $stmt->execute(['username' => trim($_POST['username']), 'password' => password_hash($_POST['password'], PASSWORD_DEFAULT)]);
-
-  $_SESSION['user-id'] = $conn->lastInsertId(); // Guardamos el ID del usuario recién creado en la sesión
-
-  header('Location: homepage.php');
-  exit();
+      $_SESSION['user-id'] = $conn->lastInsertId(); // Guardamos el ID del usuario recién creado en la sesión
+      //redirigimos al homepage
+      header('Location: homepage.php');
+      exit();
+    } catch (PDOException $e) {
+      $error = 'Internal error, try again later'; //No damos detalles del error al usuario por seguridad, pero podríamos loguearlo en un archivo de logs para depuración
+    }
+  } else {
+    $error = 'Please fill in all fields';
+  }
 }
 ?>
 <!DOCTYPE html>
@@ -45,6 +53,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['username']) && !empt
         <a href="index.php" class="btn btn-outline-warning w-100">Cancel</a>
       </div>
     </form>
+    <?php if ($error): ?>
+      <div class="card-footer alert alert-danger mt-0 mb-0"><?= $error ?></div>
+    <?php endif; ?>
   </div>
 </body>
 
