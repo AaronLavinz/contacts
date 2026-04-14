@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       $_SESSION['user-id'] = $conn->lastInsertId(); // Guardamos el ID del usuario recién creado en la sesión
       //redirigimos al homepage
-      header('Location: homepage.php');
+      header('Location: home.php');
       exit();
     } catch (PDOException $e) {
       $error = 'Internal error, try again later'; //No damos detalles del error al usuario por seguridad, pero podríamos loguearlo en un archivo de logs para depuración
