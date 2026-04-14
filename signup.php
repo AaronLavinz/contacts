@@ -4,15 +4,15 @@ session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['username']) && !empty($_POST['password'])) {
 
-    $conn = Database::getInstance()->getConnection();
-    $query = "INSERT INTO usuarios (username, password) VALUES (:username, :password)";
-    $stmt = $conn->prepare($query);
-    $stmt->execute(['username' => trim($_POST['username']), 'password' => password_hash($_POST['password'], PASSWORD_DEFAULT)]);
+  $conn = Database::getInstance()->getConnection();
+  $query = "INSERT INTO usuarios (username, password) VALUES (:username, :password)";
+  $stmt = $conn->prepare($query);
+  $stmt->execute(['username' => trim($_POST['username']), 'password' => password_hash($_POST['password'], PASSWORD_DEFAULT)]);
 
-    $_SESSION['user-id'] = $conn->lastInsertId(); // Guardamos el ID del usuario recién creado en la sesión
+  $_SESSION['user-id'] = $conn->lastInsertId(); // Guardamos el ID del usuario recién creado en la sesión
 
-    header('Location: homepage.php');
-    exit();
+  header('Location: homepage.php');
+  exit();
 }
 ?>
 <!DOCTYPE html>

@@ -2,7 +2,7 @@
 session_start(); // Necesario para acceder a $_SESSION
 $contactos = []; // la primera vez no existe $_SESSION['contactos'], por lo que la inicializacoms como un array vacío
 if (isset($_SESSION["contactos"])) {
-    $contactos = $_SESSION["contactos"];
+  $contactos = $_SESSION["contactos"];
 }
 ?>
 <!DOCTYPE html>
@@ -49,23 +49,23 @@ if (isset($_SESSION["contactos"])) {
       <!-- Definimos el comportamiento responsivo una sola vez en el padre -->
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
         <?php foreach ($contactos as $index => $contacto): ?> <!-- de cada elemento del array se saca el index y el contacto -->
-        <!-- contacto  -->
-        <div class="col">
-          <div class="card text-center border border-black">
-            <img src="static/img/default.profile-image.png" class="card-img-top" alt="...">
-            <form method="POST" action="delete.php" class="card-body">
-              <input type="hidden" name="index" value="<?= $index ?>"> <!-- input oculto para enviar el index del contacto a eliminar -->
-              <h5 class="card-title"><?= $contacto['name'] ?></h5>
-              <p class="card-text"><?= $contacto['phone'] ?></p>
-              <div class="d-flex justify-content-between gap-3">
-                <a href="#" class="btn btn-outline-primary w-100">Edit</a>
-                <button type="submit" class="btn btn-outline-danger w-100">Delete</button>
-              </div>
-            </form>
+          <!-- contacto  -->
+          <div class="col">
+            <div class="card text-center border border-black">
+              <img src="static/img/default.profile-image.png" class="card-img-top" alt="...">
+              <form method="POST" action="delete.php" class="card-body">
+                <input type="hidden" name="index" value="<?= $index ?>"> <!-- input oculto para enviar el index del contacto a eliminar -->
+                <h5 class="card-title"><?= $contacto['name'] ?></h5>
+                <p class="card-text"><?= $contacto['phone'] ?></p>
+                <div class="d-flex justify-content-between gap-3">
+                  <a href="#" class="btn btn-outline-primary w-100">Edit</a>
+                  <button type="submit" class="btn btn-outline-danger w-100">Delete</button>
+                </div>
+              </form>
+            </div>
           </div>
-        </div>
-        <!-- contacto  -->
-        <?php endforeach ?>      
+          <!-- contacto  -->
+        <?php endforeach ?>
       </div>
     </div>
   </main>
