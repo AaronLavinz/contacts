@@ -1,11 +1,25 @@
 <?php
+include_once 'Database.php';
 session_start(); // Necesario para acceder a $_SESSION
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POST['phone'])) {
-    $name = $_POST['name'];
-    $phone = $_POST['phone'];
-    $_SESSION['contactos'][] = ['name' => $name, 'phone' => $phone]; //poner [] para que añada un nuevo contacto al array, si no se sobreescribe la variable
-    header('Location: homepage.php');
-    exit(); // Asegura que el script se detenga después de redirigir
+$error = null;
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    if (!empty($_POST['name']) && !empty($_POST['phone'])) {
+        try {
+            $conn = Database::getInstance()->getConnection();
+            //en esta ocasión usamos placeholders posicionales (?) en lugar de nombrados (:name)
+            $query = 'INSERT INTO contactos (usuario_id, name, phone) VALUES (?, ?, ?)';
+            $stmt = $conn->prepare($query);
+            //pasamos los valores como un array no asociativo en el mismo orden que los placeholders
+            $stmt->execute([$_SESSION['user-id'], $_POST['name'], $_POST['phone']]);
+            //Si hubiera un error se saltaría al catch, si todo va bien redirigimos al homepage
+            header('Location: home.php');
+            exit(); // Asegura que el script se detenga después de redirigir
+        } catch (PDOException $e) {
+            $error = 'Internal error, try again later'; //No damos detalles del error al usuario por seguridad, pero podríamos loguearlo en un archivo de logs para depuración
+        }
+    } else {
+        $error = 'Please fill in all fields';
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -62,6 +76,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name']) && isset($_POS
                                 <a href="homepage.php" class="btn btn-outline-warning w-100">Cancel</a>
                             </div>
                         </form>
+                        <?php if ($error): ?>
+                            <div class="card-footer alert alert-danger m-0 text-center"><?= $error ?></div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
