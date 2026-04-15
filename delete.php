@@ -1,6 +1,10 @@
 <?php
 require_once 'Database.php';
 session_start();
+if (!isset($_SESSION['user-id'])) {
+    header('Location: index.php'); // Si el usuario no tiene una sesión activa, lo redirigimos a index.php para que inicie sesión
+    exit();
+}
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && !empty($_POST['id'])) {
     // Aquí iría la lógica para eliminar el contacto de la base de datos
     try {

@@ -1,6 +1,10 @@
 <?php
 include_once 'Database.php';
 session_start(); // Necesario para acceder a $_SESSION
+if (!isset($_SESSION['user-id'])) {
+    header('Location: index.php'); // Si el usuario no tiene una sesión activa, lo redirigimos a index.php para que inicie sesión
+    exit();
+}
 $error = null;
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (!empty($_POST['name']) && !empty($_POST['phone'])) {

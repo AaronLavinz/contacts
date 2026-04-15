@@ -1,6 +1,10 @@
 <?php
 require_once 'Database.php';
 session_start();
+if (!isset($_SESSION['user-id'])) {
+    header('Location: index.php'); // Si el usuario no tiene una sesión activa, lo redirigimos a index.php para que inicie sesión
+    exit();
+}
 $error = null;
 $contacto = null;
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($_GET['id'])) {
