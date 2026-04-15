@@ -9,8 +9,8 @@ $error = null;
 $contact_name = '';
 $contact_phone = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $contact_name = $_POST['name'];
-    $contact_phone = $_POST['phone'];
+    $contact_name = isset($_POST['name']) ? $_POST['name'] : '';
+    $contact_phone = isset($_POST['phone']) ? $_POST['phone'] : '';
     if (!empty($contact_name) && !empty($contact_phone)) {
         try {
             $conn = Database::getInstance()->getConnection();
