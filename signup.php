@@ -16,8 +16,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $stmt = $conn->prepare($query);
       $stmt->execute(['username' => trim($_POST['username']), 'password' => password_hash($_POST['password'], PASSWORD_DEFAULT)]);
 
-      $_SESSION['user-id'] = $conn->lastInsertId(); // Guardamos el ID del usuario recién creado en la sesión
-      //redirigimos al homepage
+      $_SESSION['user-id'] = $conn->lastInsertId();
+      $_SESSION['flash'] = [
+        'mensaje' => 'Hola <strong>' . htmlspecialchars($_POST['username']) . '</strong>' . ', empieza a agregar tus contactos!',
+        'tipo' => 'primary'
+      ];
       header('Location: home.php');
       exit();
     } catch (PDOException $e) {
