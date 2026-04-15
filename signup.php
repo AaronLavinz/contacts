@@ -1,10 +1,15 @@
 <?php
 require_once 'Database.php';
 session_start();
-
+if (isset($_SESSION['user-id'])) {
+  header('Location: home.php'); // Si el usuario ya tiene una sesión activa, lo redirigimos a home.php
+  exit();
+}
 $error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  if (!empty($_POST['username']) && !empty($_POST['password'])) {
+  if (empty($_POST['username']) || empty($_POST['password'])) {
+    $error = 'Please fill in all fields';
+  } else {
     try {
       $conn = Database::getInstance()->getConnection();
       $query = "INSERT INTO usuarios (username, password) VALUES (:username, :password)";
@@ -18,8 +23,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (PDOException $e) {
       $error = 'Internal error, try again later'; //No damos detalles del error al usuario por seguridad, pero podríamos loguearlo en un archivo de logs para depuración
     }
-  } else {
-    $error = 'Please fill in all fields';
   }
 }
 ?>

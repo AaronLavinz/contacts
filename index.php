@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (isset($_SESSION['user-id'])) {
+    header('Location: home.php'); // Si el usuario ya tiene una sesión activa, lo redirigimos a home.php
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 

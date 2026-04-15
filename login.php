@@ -1,6 +1,10 @@
 <?php
 require_once 'Database.php';
 session_start();
+if (isset($_SESSION['user-id'])) {
+    header('Location: home.php'); // Si el usuario ya tiene una sesión activa, lo redirigimos a home.php
+    exit();
+}
 $error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['username']) && !empty($_POST['password'])) {
 
