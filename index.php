@@ -24,7 +24,7 @@ $loggedOut = isset($_GET['logged_out']) && $_GET['logged_out'] === '1';
 
 <body class="min-vh-100 d-flex justify-content-center align-items-center">
     <?php if ($loggedOut): ?>
-        <div class="alert alert-primary alert-dismissible fade show position-absolute top-0 mt-5 w-100" style="max-width: 500px;" role="alert">
+        <div class="alert alert-primary alert-dismissible fade show position-absolute top-0 mt-5 w-100 text-center" style="max-width: 500px;" role="alert">
             Sesión cerrada correctamente
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
