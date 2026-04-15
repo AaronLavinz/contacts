@@ -4,6 +4,7 @@ if (isset($_SESSION['user-id'])) {
     header('Location: home.php'); // Si el usuario ya tiene una sesión activa, lo redirigimos a home.php
     exit();
 }
+$loggedOut = isset($_GET['logged_out']) && $_GET['logged_out'] === '1';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,6 +23,12 @@ if (isset($_SESSION['user-id'])) {
 </head>
 
 <body class="min-vh-100 d-flex justify-content-center align-items-center">
+    <?php if ($loggedOut): ?>
+        <div class="alert alert-primary alert-dismissible fade show position-absolute top-0 mt-5 w-100" style="max-width: 500px;" role="alert">
+            Sesión cerrada correctamente
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
     <div class="card text-center border border-black flex-grow-1" style="max-width: 500px;">
         <div class="card-header">
             <h1 class="fs-2 text-light mb-0">ContactsApp</h1>
