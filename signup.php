@@ -12,17 +12,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } else {
     try {
       $conn = Database::getInstance()->getConnection();
-      $query = "INSERT INTO usuarios (username, password) VALUES (:username, :password)";
+      $query = "SELECT id FROM usuarios WHERE username = :username";
       $stmt = $conn->prepare($query);
-      $stmt->execute(['username' => trim($_POST['username']), 'password' => password_hash($_POST['password'], PASSWORD_DEFAULT)]);
-
-      $_SESSION['user-id'] = $conn->lastInsertId();
-      $_SESSION['flash'] = [
-        'mensaje' => 'Hola <strong>' . htmlspecialchars($_POST['username']) . '</strong>' . ', empieza a agregar tus contactos!',
-        'tipo' => 'primary'
-      ];
-      header('Location: home.php');
-      exit();
+      $stmt->execute(['username' => trim($_POST['username'])]);
+      if ($stmt->fetch()) {
+        $error = 'Username already exists';
+      } else {
+        $query = "INSERT INTO usuarios (username, password) VALUES (:username, :password)";
+        $stmt = $conn->prepare($query);
+        $stmt->execute(['username' => trim($_POST['username']), 'password' => password_hash($_POST['password'], PASSWORD_DEFAULT)]);
+        $_SESSION['user-id'] = $conn->lastInsertId();
+        $_SESSION['flash'] = [
+          'mensaje' => 'Hola <strong>' . htmlspecialchars($_POST['username']) . '</strong>' . ', empieza a agregar tus contactos!',
+          'tipo' => 'primary'
+        ];
+        header('Location: home.php');
+        exit();
+      }
     } catch (PDOException $e) {
       $error = 'Internal error, try again later'; //No damos detalles del error al usuario por seguridad, pero podríamos loguearlo en un archivo de logs para depuración
     }
