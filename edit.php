@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute($contacto);
             $_SESSION['flash'] = [
                 'mensaje' => 'Contacto <strong>' . htmlspecialchars($contacto['name']) . '</strong> actualizado',
-                'tipo' => 'info'
+                'tipo' => 'primary'
             ];
             header('Location: home.php');
             exit();
@@ -113,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <input type="text" class="form-control text-center border border-black bg-dark text-white" name="contact-name" value="<?= htmlspecialchars($contacto['name']) ?>">
                             <input type="tel" class="form-control text-center border border-black bg-dark text-white" name="contact-phone" value="<?= htmlspecialchars($contacto['phone']) ?>">
                             <div class="d-flex justify-content-between gap-3">
-                                <button type="submit" class="btn btn-outline-primary w-100">Confirm</button>
+                                <button type="submit" class="btn btn-outline-info w-100">Confirm</button>
                                 <a href="home.php" class="btn btn-outline-danger w-100">Cancel</a>
                             </div>
                         </form>
