@@ -15,7 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $stmt = $conn->prepare($query);
             //pasamos los valores como un array no asociativo en el mismo orden que los placeholders
             $stmt->execute([$_SESSION['user-id'], $_POST['name'], $_POST['phone']]);
-            //Si hubiera un error se saltaría al catch, si todo va bien redirigimos al homepage
+            $_SESSION['flash'] = [
+                'mensaje' => 'Contacto <strong>' . htmlspecialchars($_POST['name']) . '</strong> agregado',
+                'tipo' => 'success'
+            ];
             header('Location: home.php');
             exit(); // Asegura que el script se detenga después de redirigir
         } catch (PDOException $e) {

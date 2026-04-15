@@ -6,14 +6,22 @@ if (!isset($_SESSION['user-id'])) {
     exit();
 }
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && !empty($_POST['id'])) {
-    // Aquí iría la lógica para eliminar el contacto de la base de datos
     try {
         $conn = Database::getInstance()->getConnection();
-        $query = 'DELETE FROM contactos WHERE id = ? AND usuario_id = ?'; // Aseguramos que el contacto a eliminar pertenece al usuario logueado
+        $query = 'SELECT name FROM contactos WHERE id = ? AND usuario_id = ?';
+        $stmt = $conn->prepare($query);
+        $stmt->execute([$_POST['id'], $_SESSION['user-id']]);
+        $contacto = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        $query = 'DELETE FROM contactos WHERE id = ? AND usuario_id = ?';
         $stmt = $conn->prepare($query);
         $stmt->execute([$_POST['id'], $_SESSION['user-id']]);
 
-        header('Location: home.php'); //redirecciona a home.php para mostrar la lista actualizada de contactos
+        $_SESSION['flash'] = [
+            'mensaje' => 'Contacto <strong>' . htmlspecialchars($contacto['name']) . '</strong> eliminado',
+            'tipo' => 'danger'
+        ];
+        header('Location: home.php');
         exit();
 
     } catch (PDOException $e) {

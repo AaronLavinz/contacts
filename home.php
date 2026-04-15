@@ -2,6 +2,11 @@
 require_once 'Database.php';
 session_start(); // Necesario para acceder a $_SESSION
 $contactos = [];
+$flash = null;
+if (isset($_SESSION['flash'])) {
+    $flash = $_SESSION['flash'];
+    unset($_SESSION['flash']);
+}
 try {
     $conn = Database::getInstance()->getConnection();
     $query = 'SELECT id, name, phone FROM contactos WHERE usuario_id = ?';
@@ -29,7 +34,7 @@ try {
 </head>
 
 <body class="d-flex flex-column min-vh-100">
-  <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+  <nav class="navbar navbar-expand-lg bg-dark mb-5" data-bs-theme="dark">
     <div class="container-fluid">
       <a class="navbar-brand d-flex align-items-center gap-2 me-sm-4 ms-sm-4" href="home.php">
         <img src="static/img/logo.png" alt="logo">ContactsApp</a>
@@ -51,7 +56,15 @@ try {
       </div>
     </div>
   </nav>
-  <main class="mt-5">
+  <?php if ($flash): ?>
+    <div class="container mb-3">
+      <div class="alert alert-<?= $flash['tipo'] ?> alert-dismissible fade show" role="alert">
+        <?= $flash['mensaje'] ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    </div>
+  <?php endif; ?>
+  <main class="">
     <div class="container">
       <!-- Definimos el comportamiento responsivo una sola vez en el padre -->
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">

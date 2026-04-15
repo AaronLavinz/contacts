@@ -48,7 +48,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $query = "UPDATE contactos SET name = :name, phone = :phone WHERE id = :id AND usuario_id = :usuario_id";
             $stmt = $conn->prepare($query);
             $stmt->execute($contacto);
-            header('Location: home.php'); // Redirigimos a home.php para mostrar la lista actualizada de contactos
+            $_SESSION['flash'] = [
+                'mensaje' => 'Contacto <strong>' . htmlspecialchars($contacto['name']) . '</strong> actualizado',
+                'tipo' => 'info'
+            ];
+            header('Location: home.php');
             exit();
         } catch (PDOException $e) {
             $error = 'Internal error, try again later'; //No damos detalles del error al usuario por seguridad, pero podríamos loguearlo en un archivo de logs para depuración
