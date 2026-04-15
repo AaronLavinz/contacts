@@ -6,8 +6,12 @@ if (isset($_SESSION['user-id'])) {
   exit();
 }
 $error = null;
+$username = '';
+$password = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  if (empty($_POST['username']) || empty($_POST['password'])) {
+  $username = isset($_POST['username']) ? trim($_POST['username']) : '';
+  $password = isset($_POST['password']) ? $_POST['password'] : '';
+  if (empty($username) || empty($password)) {
     $error = 'Please fill in all fields';
   } else {
     try {
@@ -58,8 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
     <img src="static/img/logo.png" class="card-img-top" alt="logo">
     <form method="POST" action="signup.php" class="card-body d-flex flex-column gap-3 gap-sm-4 p-sm-4">
-      <input type="text" class="form-control text-center border border-black bg-dark text-white" name="username" id="username" placeholder="Your username">
-      <input type="password" class="form-control text-center border border-black bg-dark text-white" name="password" id="password" placeholder="Your password">
+      <input type="text" class="form-control text-center border border-black bg-dark text-white" name="username" value="<?= htmlspecialchars($username) ?>" placeholder="Your username">
+      <input type="password" class="form-control text-center border border-black bg-dark text-white" name="password" value="<?= htmlspecialchars($password) ?>" placeholder="Your password">
       <div class="d-flex justify-content-between gap-3">
         <button type="submit" class="btn btn-outline-success w-100">Submit</button>
         <a href="index.php" class="btn btn-outline-warning w-100">Cancel</a>
