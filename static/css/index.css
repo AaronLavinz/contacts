@@ -6,3 +6,12 @@
     width: 25%;
   }
 }
+/* Sobrescribimos el alert-danger de bootstrappara que sea un rojo mas oscuro */
+.alert-danger {
+  background-color: #c64032; /* Un fondo rojo muy suave */
+}
+
+/* Sobrescribimos el alert-success de bootstrappara que sea un verde mas oscuro */
+.alert-success {
+  background-color: #00956f;
+}
