@@ -61,11 +61,11 @@ try {
             <div class="card text-center border border-black">
               <img src="static/img/default.profile-image.png" class="card-img-top" alt="...">
               <form method="POST" action="delete.php" class="card-body">
-                <input type="hidden" name="id" value="<?= $contacto['id'] ?>"> <!-- input oculto para enviar el index del contacto a eliminar -->
-                <h5 class="card-title"><?= $contacto['name'] ?></h5>
-                <p class="card-text"><?= $contacto['phone'] ?></p>
+                <input type="hidden" name="id" value="<?= htmlspecialchars($contacto['id']) ?>"> <!-- input oculto para enviar el index del contacto a eliminar -->
+                <h5 class="card-title"><?= htmlspecialchars($contacto['name']) ?></h5>
+                <p class="card-text"><?= htmlspecialchars($contacto['phone']) ?></p>
                 <div class="d-flex justify-content-between gap-3">
-                  <a href="edit.php?id=<?= $contacto['id'] ?>" class="btn btn-outline-primary w-100">Edit</a>
+                  <a href="edit.php?id=<?= htmlspecialchars($contacto['id']) ?>" class="btn btn-outline-primary w-100">Edit</a>
                   <button type="submit" class="btn btn-outline-danger w-100">Delete</button>
                 </div>
               </form>

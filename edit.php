@@ -103,11 +103,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="card border border-black">
                         <img src="static/img/default.profile-image.png" class="card-img-top" alt="...">
                         <form method="POST" action="edit.php" class="card-body d-flex flex-column gap-3">
-                            <input type="hidden" name="contact-id" value="<?= $contacto['id'] ?>">
-                            <input type="hidden" name="old-name" value="<?= $contacto['name'] ?>">
-                            <input type="hidden" name="old-phone" value="<?= $contacto['phone'] ?>">
-                            <input type="text" class="form-control text-center border border-black bg-dark text-white" name="contact-name" value="<?= $contacto['name'] ?>">
-                            <input type="tel" class="form-control text-center border border-black bg-dark text-white" name="contact-phone" value="<?= $contacto['phone'] ?>">
+                            <input type="hidden" name="contact-id" value="<?= htmlspecialchars($contacto['id']) ?>">
+                            <input type="hidden" name="old-name" value="<?= htmlspecialchars($contacto['name']) ?>">
+                            <input type="hidden" name="old-phone" value="<?= htmlspecialchars($contacto['phone']) ?>">
+                            <input type="text" class="form-control text-center border border-black bg-dark text-white" name="contact-name" value="<?= htmlspecialchars($contacto['name']) ?>">
+                            <input type="tel" class="form-control text-center border border-black bg-dark text-white" name="contact-phone" value="<?= htmlspecialchars($contacto['phone']) ?>">
                             <div class="d-flex justify-content-between gap-3">
                                 <button type="submit" class="btn btn-outline-primary w-100">Confirm</button>
                                 <a href="home.php" class="btn btn-outline-danger w-100">Cancel</a>
