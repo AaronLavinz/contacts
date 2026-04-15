@@ -65,7 +65,7 @@ try {
                 <h5 class="card-title"><?= $contacto['name'] ?></h5>
                 <p class="card-text"><?= $contacto['phone'] ?></p>
                 <div class="d-flex justify-content-between gap-3">
-                  <a href="#" class="btn btn-outline-primary w-100">Edit</a>
+                  <a href="edit.php?id=<?= $contacto['id'] ?>" class="btn btn-outline-primary w-100">Edit</a>
                   <button type="submit" class="btn btn-outline-danger w-100">Delete</button>
                 </div>
               </form>
