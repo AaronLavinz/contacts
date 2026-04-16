@@ -48,7 +48,7 @@ if (isset($_SESSION['error'])) {
 </head>
 
 <body class="d-flex flex-column min-vh-100">
-  <nav class="navbar navbar-expand-lg bg-dark mb-5" data-bs-theme="dark">
+  <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
     <div class="container-fluid">
       <a class="navbar-brand d-flex align-items-center gap-2 me-sm-4 ms-sm-4" href="home.php">
         <img src="static/img/logo.png" alt="logo">ContactsApp</a>
@@ -70,15 +70,16 @@ if (isset($_SESSION['error'])) {
       </div>
     </div>
   </nav>
-  <?php if ($flash): ?>
-    <div class="container mb-3">
-      <div class="alert alert-<?= $flash['tipo'] ?> alert-dismissible fade show" role="alert">
-        <?= $flash['mensaje'] ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+  <main class="mt-5">
+    <?php if ($flash): ?>
+      <div class="container">
+        <div class="alert alert-<?= $flash['tipo'] ?> alert-dismissible fade show" role="alert">
+          <?= $flash['mensaje'] ?>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
       </div>
-    </div>
-  <?php endif; ?>
-  <main class="">
+    <?php endif; ?>
     <div class="container">
       <!-- Definimos el comportamiento responsivo una sola vez en el padre -->
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
@@ -103,8 +104,7 @@ if (isset($_SESSION['error'])) {
       </div>
     </div>
   </main>
-
-<script src="./static/js/flash-autodismiss.js"></script>
+  <script src="./static/js/flash-autodismiss.js"></script>
 </body>
 
 </html>
