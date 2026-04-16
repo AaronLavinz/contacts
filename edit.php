@@ -28,34 +28,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($_GET['id'])) {
     }
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (empty($_POST['contact-name']) || empty($_POST['contact-phone'])) {
-        $error = 'Please fill in all fields';
-           $contacto = [
-            'id' => $_POST['contact-id'],
-            'name' => $_POST['old-name'],
-            'phone' => $_POST['old-phone'],
-            'usuario_id' => $_SESSION['user-id']
-        ];
-    } else {
+    if (isset($_POST['contact-id']) && isset($_POST['old-name']) && isset($_POST['old-phone']) && isset($_POST['contact-name']) && isset($_POST['contact-phone'])) {
         $contacto = [
-            'id' => $_POST['contact-id'],
-            'name' => $_POST['contact-name'],
-            'phone' => $_POST['contact-phone'],
-            'usuario_id' => $_SESSION['user-id']
+            'id' => trim($_POST['contact-id']),
+            'name' => trim($_POST['contact-name']),
+            'phone' => trim($_POST['contact-phone']),
+            'old_name' => trim($_POST['old-name']),
+            'old_phone' => trim($_POST['old-phone']),
         ];
-        try {
-            $conn = Database::getInstance()->getConnection();
-            $query = "UPDATE contactos SET name = :name, phone = :phone WHERE id = :id AND usuario_id = :usuario_id";
-            $stmt = $conn->prepare($query);
-            $stmt->execute($contacto);
-            $_SESSION['flash'] = [
-                'mensaje' => 'Contacto <strong>' . htmlspecialchars($contacto['name']) . '</strong> actualizado',
-                'tipo' => 'primary'
+        if (empty($contacto['name']) || empty($contacto['phone'])) {
+            $error = 'Please fill in all fields';
+            $contacto = [
+                'id' => $contacto['id'],
+                'name' => $contacto['old_name'],
+                'phone' => $contacto['old_phone'],
             ];
-            header('Location: home.php');
-            exit();
-        } catch (PDOException $e) {
-            $error = 'Internal error, try again later'; //No damos detalles del error al usuario por seguridad, pero podríamos loguearlo en un archivo de logs para depuración
+        } else {
+            $contacto = [
+                'id' => $contacto['id'],
+                'name' => $contacto['name'],
+                'phone' => $contacto['phone'],
+                'usuario_id' => $_SESSION['user-id']
+            ];
+            try {
+                $conn = Database::getInstance()->getConnection();
+                $query = "UPDATE contactos SET name = :name, phone = :phone WHERE id = :id AND usuario_id = :usuario_id";
+                $stmt = $conn->prepare($query);
+                $stmt->execute($contacto);
+                $_SESSION['flash'] = [
+                    'mensaje' => 'Contacto <strong>' . htmlspecialchars($contacto['name']) . '</strong> actualizado',
+                    'tipo' => 'primary'
+                ];
+                header('Location: home.php');
+                exit();
+            } catch (PDOException $e) {
+                $error = 'Internal error, try again later'; //No damos detalles del error al usuario por seguridad, pero podríamos loguearlo en un archivo de logs para depuración
+            }
         }
     }
 }
