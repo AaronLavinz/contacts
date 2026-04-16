@@ -104,6 +104,7 @@ if (isset($_SESSION['error'])) {
     </div>
   </main>
 
+<script src="./static/js/flash-autodismiss.js"></script>
 </body>
 
 </html>

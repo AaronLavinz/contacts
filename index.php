@@ -38,6 +38,7 @@ $loggedOut = isset($_GET['logged_out']) && $_GET['logged_out'] === '1';
             <a href="signup.php" class="btn btn-outline-success w-100">Sign Up</a>
             <a href="login.php" class="btn btn-outline-warning w-100">Log In</a>
         </div>
+    <script src="./static/js/flash-autodismiss.js"></script>
 </body>
 
 </html>
