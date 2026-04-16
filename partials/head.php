@@ -12,4 +12,5 @@
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
   <link rel="stylesheet" href="./static/css/index.css" />
+  <link rel="icon" type="image/x-icon" href="./static/img/favicon.ico" />
 </head>
