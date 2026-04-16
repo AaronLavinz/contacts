@@ -68,7 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-include_once 'partials/head-navbar.php';
+include_once 'partials/head.php';
+include_once 'partials/navbar.php';
 ?>
 <main class="flex-grow-1 d-flex align-items-center">
     <div class="container">

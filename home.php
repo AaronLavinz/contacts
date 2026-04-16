@@ -31,7 +31,8 @@ if (isset($_SESSION['error'])) {
     exit();
   }
 }
-include_once 'partials/head-navbar.php';
+include_once 'partials/head.php';
+include_once 'partials/navbar.php';
 ?><main class="mt-5">
   <?php if ($flash): ?>
     <div class="container">
